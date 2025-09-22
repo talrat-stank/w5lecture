@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Week 5 Lecture</title>
+    <script type="module" src="lecture.js"></script>
+</head>
+<body>
+<button>Do the thing...</button>
+
+        <h2>Data Management</h2>
+        <h3>Lists, Objects, Iteration</h3>
+
+        <hr/>
+
+        <h2>How Do We Keep Track of Things?</h2>
+
+        <span class="fragment">Let's say we have a bunch of <b>Labubu's &#x1f479;</b>.</span>
+        <br/>
+        <span class="fragment">How can we keep track of them?</span>
+
+        <hr/>
+
+        <h3>Keeping Track of my Labubus</h3>
+
+        <ol>
+            <li class="fragment fade-in">Keep them <i>in order</i></li>
+            <ol>
+                <li class="fragment fade-in">Labubu</li>
+                <li class="fragment fade-in">Labubu</li>
+                <li class="fragment fade-in">Labubu</li>
+            </ol>
+            <li class="fragment fade-in">Or give each one a <i>label</i></li>
+            <ul>
+                <li class="fragment fade-in">Soy Milk Labubu</li>
+                <li class="fragment fade-in">Sisi Labubu</li>
+                <li class="fragment fade-in">Serenity Labubu</li>
+            </ul>
+        </ol>
+
+        <hr/>
+
+        <h3>Keeping things in order</h3>
+        <h4>Lists (Arrays)</h4>
+
+        <ul>
+            <li>A <b>list</b> in JavaScript is called an <b>array</b></li>
+            <li>Arrays store multiple values in order</li>
+            <li>Use <code>[]</code> to create them</li>
+        </ul>
+
+        <pre><code class="language-js">
+const pitches = [60, 62, 64, 65, 67];
+</code></pre>
+
+        <hr/>
+
+        <h3>Naming Things</h3>
+        <h4>Objects</h4>
+
+        <p>Sometimes we don't just want order,<br/>
+            we want to <b>label</b> each thing.</p>
+
+        <p>That's what <b>objects</b> are for:</p>
+
+        <pre><code class="language-js">
+const pitchesObj = {
+  first: 60,
+  second: 62,
+  third: 64,
+  fourth: 65,
+  fifth: 67
+};
+</code></pre>
+
+        <hr/>
+
+        <h2>Arrays vs. Objects</h2>
+
+        <p><b>Array</b></p>
+
+        <pre><code class="language-js">
+const pitches = [60, 62, 64];
+</code></pre>
+
+        <ul>
+            <li>Ordered by index (0, 1, 2&hellip;)</li>
+            <li>Access with <code>pitches[1]</code> &rarr; <code>62</code></li>
+        </ul>
+
+        <p><b>Object</b></p>
+
+        <pre><code class="language-js">
+const note = {pitch: 60, duration: 1};
+</code></pre>
+
+        <ul>
+            <li>Organized by <b>keys</b> (names)</li>
+            <li>Access with <code>note.pitch</code> &rarr; <code>60</code></li>
+        </ul>
+
+        <hr/>
+
+        <h2>Using Arrays for Sound</h2>
+
+        <pre><code class="language-js">
+const ctx = new AudioContext();
+const master = new GainNode(ctx, {gain:0.1});
+master.connect(ctx.destination);
+
+const pitches = [60, 62, 64, 65, 67]; // MIDI notes
+
+const mtof = function(m) {
+  return 440 * 2**((m-69)/12);
+};
+
+const playNote = function(midi, t) {
+  const osc = new OscillatorNode(ctx, {frequency:mtof(midi)});
+  osc.connect(master);
+  osc.start(t);
+  osc.stop(t+0.5);
+};
+</code></pre>
+
+        <hr/>
+
+        <h2>What is Iteration?</h2>
+
+        <ul>
+            <li>Iteration = <b>repeating an action for each item</b> in a group</li>
+            <li>Instead of writing the same code many times:</li>
+        </ul>
+
+        <pre><code class="language-js">
+playNote(60, ctx.currentTime);
+playNote(62, ctx.currentTime+0.5);
+playNote(64, ctx.currentTime+1);
+</code></pre>
+
+        <ul>
+            <li>We let the computer <b>loop</b> through the values for us</li>
+        </ul>
+
+        <hr/>
+
+        <h2>Iteration (while loop)</h2>
+
+        <p>Iterating using a <b>while loop</b>:</p>
+
+        <pre><code class="language-js">
+let i = 0;
+while (i < 4) {
+  console.log("Step:", i);
+  i = i + 1; // add 1 each time
+}
+</code></pre>
+
+        <ul>
+            <li><code>let i = 0</code> &rarr; start value</li>
+            <li><code>i < 4</code> &rarr; keep going while true</li>
+            <li><code>i = i + 1</code> &rarr; increase by 1</li>
+        </ul>
+
+        <hr/>
+
+        <h2>Shortcut for Adding 1</h2>
+
+        <p>Instead of <code>i = i + 1</code>, we can write:</p>
+
+        <pre><code class="language-js">
+i++;
+</code></pre>
+
+        <p>So the while loop becomes:</p>
+
+        <pre><code class="language-js">
+let i = 0;
+while (i < 4) {
+  console.log("Step:", i);
+  i++; // shortcut version
+}
+</code></pre>
+
+        <hr/>
+
+        <h2>For Loop (shorthand)</h2>
+
+        <p>The <b>for loop</b> bundles everything together:</p>
+
+        <pre><code class="language-js">
+for (let i = 0; i < 4; i++) {
+  console.log("Step:", i);
+}
+</code></pre>
+
+        <ul>
+            <li><code>let i = 0</code> &rarr; start value</li>
+            <li><code>i < 4</code> &rarr; keep going while true</li>
+            <li><code>i++</code> &rarr; add 1 each time</li>
+        </ul>
+
+        <hr/>
+
+        <h2>Iterating Through the Array</h2>
+
+        <pre><code class="language-js">
+let now = ctx.currentTime;
+
+for (let i = 0; i < pitches.length; i++) {
+  playNote(pitches[i], now + i*0.6);
+}
+</code></pre>
+
+        <hr/>
+
+        <h2>Iterating Through Objects</h2>
+
+        <pre><code class="language-js">
+let start = ctx.currentTime;
+
+for (const n of melody) {
+  playNote(n.pitch, start);
+  start += n.duration;
+}
+</code></pre>
+
+        <hr/>
+
+        <h2>Stepping Through Over Time</h2>
+
+        <p>Instead of scheduling all notes at once,
+            we can step through them one by one:</p>
+
+        <pre><code class="language-js">
+let index = 0;
+
+const stepMelody = function() {
+  let n = melody[index];
+  playNote(n.pitch, ctx.currentTime);
+  index = (index + 1) % melody.length; // loop around
+};
+
+setInterval(stepMelody, 600); // every 600 ms
+</code></pre>
+
+        <hr/>
+
+        <h2>forEach Example</h2>
+
+        <pre><code class="language-js">
+pitches.forEach(function(p, i) {
+  playNote(p, ctx.currentTime + i*0.4);
+});
+</code></pre>
+
+        <hr/>
+
+        <h2>Wrap-Up</h2>
+
+        <ul>
+            <li><b>Arrays</b> = ordered lists of values</li>
+            <li><b>Objects</b> = key:value pairs of data</li>
+            <li><b>Iteration</b> = repeating an action for each element</li>
+            <li><b>Stepping</b> = sequencing through notes in time</li>
+            <li>Put together &rarr; you can structure melodies, rhythms, and whole musical pieces in code</li>
+        </ul>
+
+    </body>
+    </html>
